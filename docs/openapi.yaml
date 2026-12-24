@@ -1,0 +1,105 @@
+openapi: 3.0.3
+info:
+  title: Stayfinder API
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+paths:
+  /health:
+    get:
+      summary: Check API health
+      responses:
+        '200':
+          description: API is running
+  /auth/register:
+    post:
+      summary: Create a guest or host account
+      responses:
+        '201':
+          description: Account created
+        '400':
+          description: Invalid input
+  /auth/login:
+    post:
+      summary: Sign in and receive a JWT
+      responses:
+        '200':
+          description: Signed in
+        '401':
+          description: Invalid credentials
+  /listings:
+    get:
+      summary: Search listings by city, price, guests, and dates
+      parameters:
+        - in: query
+          name: city
+          schema:
+            type: string
+        - in: query
+          name: guests
+          schema:
+            type: integer
+        - in: query
+          name: minPrice
+          schema:
+            type: number
+        - in: query
+          name: maxPrice
+          schema:
+            type: number
+      responses:
+        '200':
+          description: Matching listings
+    post:
+      summary: Create a listing (host)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Listing created
+  /listings/{id}:
+    get:
+      summary: Get listing detail and reviews
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Listing details
+        '404':
+          description: Listing not found
+  /bookings/{listingId}:
+    post:
+      summary: Book a listing for non-overlapping dates
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Booking confirmed
+        '409':
+          description: Dates conflict with an existing booking
+  /bookings/mine:
+    get:
+      summary: List the signed-in guest's bookings
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Guest bookings
+  /reviews:
+    post:
+      summary: Review a completed stay
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Review created
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
