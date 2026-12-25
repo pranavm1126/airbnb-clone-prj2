@@ -33,7 +33,9 @@ The React/Vite frontend is in `client/`, and the Express/MongoDB API is in `serv
 
 ## 4. Screenshots
 
-Screenshots are not included in this repository yet.
+<img width="1916" height="972" alt="image" src="https://github.com/user-attachments/assets/c1208f53-3fcf-4c15-aa2e-68a1de0c01b7" />
+<img width="1907" height="1015" alt="image" src="https://github.com/user-attachments/assets/4f77043c-fea2-45f9-837c-e70e5255f458" />
+
 
 ## 5. Getting started
 
